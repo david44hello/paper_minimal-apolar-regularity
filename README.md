@@ -6,6 +6,7 @@ Author: Dave Goel
 
 - **Standalone focused paper (v1.02, 24 pages, 4 figures):**
   - Zenodo (v1.02): https://doi.org/10.5281/zenodo.24923879
+  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24923878
   - Answers Questions 1 and 2 of Bernardi, Oneto, and Taufer (*J. Math. Pures Appl.* 189 (2024), 103596) and Problem 4 and the first question of Problem 6 in Gesmundo's AGATES *Geometry of Tensors* problem list (2023) in the negative.
 
 ## What is in this repository
