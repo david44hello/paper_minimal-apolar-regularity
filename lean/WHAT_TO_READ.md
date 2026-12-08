@@ -33,4 +33,10 @@ A concise reader's map of the complete, 100% unconditional Lean 4 formalization 
 
 Every result in the paper — all 11 numbered theorems, propositions, and lemmas — is proved 100% unconditionally from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and Mathlib `v4.35.0`, with zero custom axioms and zero external literature hypotheses. See [`AUDIT_NOTES.md`](AUDIT_NOTES.md) for definitional notes.
 
+## 5. How This Release Was Checked
+
+- **Cold build & axiom audit:** `bash scripts/check.sh` on Lean `v4.35.0` (`2,096` jobs, `9m49s`, `2.62 GB` peak RSS, `0` errors, `0` warnings, `AUDIT.md` exact match); `lake env lean PrintAxioms.lean` confirms all 3 headline Palomar theorems depend strictly on `[propext, Classical.choice, Quot.sound]`, and a 14-declaration axiom probe (`11` `Apolar071.*` + `3` `Apolar071Registry.*`) reports `14/14` standard-only with `0` errors.
+- **Independent whole-library kernel replay (`7/7`):** `scripts/kernel_replay.sh` (`26,571` exported records, `314/314` safe names, `0` unsafe/partial skipped, export SHA-256 `302071e9...`) accepted by `leanchecker --from-export`, `leanchecker-paranoid --from-export`, `lean4lean --import` (`26,568`), toolchain `nanoda` (`27,871`), `con-leche --verified` (`26,571`), `con-ron --verified` (`26,571`), plus standalone `nanoda 0.4.32` (`27,871` declarations, `0` errors).
+- **Sandboxed `lake comparator` (`7/7`):** Both the 3-theorem standalone pair (`RegistryChallenge` vs `RegistrySolution`, `lean/comparator.json`) and the full 11-declaration pair (`comparator/Challenge.lean` vs `Apolar071`, `comparator/comparator.json`) passed in standard mode, external `nanoda 0.4.32` mode, and `--paranoid` mode (all 6 kernels), alongside a mutated-definition negative control on `formF` rejected with exit `1`.
+
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

@@ -256,7 +256,19 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pending final verification receipts after proving completes.
+    Independent cold verification on Lean 4.35.0 passed all gates with zero errors, zero warnings,
+    zero set_option or maxHeartbeats overrides, zero custom axioms, zero native_decide, and zero
+    sorry outside the two challenge scaffolds: cold scripts/check.sh (9m49s, 2096 jobs, 2.62 GB
+    peak RSS, AUDIT.md match); 14-declaration axiom probe (11 Apolar071 + 3 Apolar071Registry,
+    strictly propext, Classical.choice, Quot.sound); whole-library kernel_replay.sh 6/6 export
+    checkers (26571 records, 314/314 safe names, 0 unsafe/partial skipped, SHA-256
+    302071e9412d6f84c404fb6337a420198649fc9a5e6acb07df0b79bab4173c81: leanchecker,
+    leanchecker-paranoid, lean4lean 26568, nanoda 27871, con-leche 26571, con-ron 26571) plus
+    standalone nanoda 0.4.32 (27871 declarations, 0 errors) = 7/7; and 7/7 sandboxed lake
+    comparator runs (RegistryChallenge vs RegistrySolution standard, external nanoda 0.4.32,
+    paranoid 26539/26542, and mutated-definition negative control exit 1 on formF; plus full
+    11-declaration Challenge vs Apolar071 standard, external nanoda 0.4.32, and paranoid
+    26515/26518).
 alignment:
   namespace: Apolar071Registry
   statements:
