@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Apolar071",
+  "theorem_names": [
+    "Apolar071.thm_1_1_main",
+    "Apolar071.thm_1_2_d2_sharpness",
+    "Apolar071.thm_1_3_m2_collapse",
+    "Apolar071.lem_2_1_natural_Z",
+    "Apolar071.lem_2_2_subscheme",
+    "Apolar071.prop_2_3_reduction",
+    "Apolar071.lem_3_1_budget",
+    "Apolar071.lem_3_2_socle",
+    "Apolar071.lem_3_3_offline",
+    "Apolar071.lem_3_4_s0",
+    "Apolar071.lem_3_5_online"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

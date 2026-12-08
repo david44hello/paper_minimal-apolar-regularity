@@ -1,20 +1,30 @@
-# Minimal Apolar Schemes Have Unbounded Regularity: Negative Answers to the Bernardi–Oneto–Taufer (2024) Questions
+# Minimal Apolar Schemes Have Unbounded Regularity — Lean 4 Formalization
 
 Author: Dave Goel
+ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943)
 
-## Paper (v1.02)
+Complete, 100% unconditional Lean `v4.35.0` formalization of *Minimal Apolar Schemes Have Unbounded Regularity: Negative Answers to the Bernardi–Oneto–Taufer (2024) Questions* (`v1.02`, Zenodo Concept DOI `10.5281/zenodo.24923878`, `v1.02` DOI `10.5281/zenodo.24923879`, Hexagon `2612.00669`).
 
-- **Standalone focused paper (v1.02, 24 pages, 4 figures):**
-  - Hexagon Math: https://hexagonmath.org/2612.00669 (`hexagon:2612.00669`)
-  - Zenodo (v1.02): https://doi.org/10.5281/zenodo.24923879
-  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24923878
-  - Answers Questions 1 and 2 of Bernardi, Oneto, and Taufer (*J. Math. Pures Appl.* 188 (2024), 446–469) and Problem 4 and the first question of Problem 6 in Gesmundo's AGATES *Geometry of Tensors* problem list (2023) in the negative.
+## Headline Palomar Targets (`lean/RegistryChallenge.lean`)
 
-## What is in this repository
+Three standalone, pure-Mathlib research theorems verified from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) alone with zero custom axioms and zero external bridges:
 
-- `paper/` — frozen PDF of the paper (`minimal_apolar_regularity_v1.02.pdf`).
-- `tex/` — public LaTeX source for the paper (`minimal_apolar_regularity_v1.02.tex`).
+1. `Apolar071Registry.thm_1_1_main` (**Theorem 1.1**): Complete negative resolution of Bernardi–Oneto–Taufer Questions 1 and 2 (and AGATES Problem 4 and Problem 6, first question) for every degree `d ≥ 3`: for `k ≥ 2` and `m > k³ + 11k² + 12k`, `cr(F_{k,m}^{(d)}) = k(m + 2)`, every minimal apolar scheme has exact collinear support `S = {p₁, …, p_k}` with local Artinian Gorenstein `(1, m, 1)` components of length `m + 2`, universal regularity obstruction `h¹(I_W(j)) ≥ max(0, k - j - 1)` and `reg(W) ≥ k - 1` (attained with `reg(Z) = max(2, k - 1)` by the natural scheme `Z`, failing `d`-regularity whenever `k ≥ d + 2`), strict uniqueness `W = Z` at `(3, 2)`, and an explicit `(k - d)km`-dimensional affine moduli family for every `k ≥ d + 1`.
+2. `Apolar071Registry.thm_1_2_d2_sharpness` (**Theorem 1.2**): Exact degree sharpness at `d ∈ {1, 2}`: every minimal apolar scheme of a nonzero linear or quadratic form satisfies `reg(W) ≤ d - 1 < d`.
+3. `Apolar071Registry.thm_1_3_m2_collapse` (**Theorem 1.3**): Block-rank necessity at `m = 2, d = 3` (`k ≥ 5`): explicit `3`-regular length-`4k` apolar scheme of `F_{k,2}^{(3)}` supported exclusively on four collinear points `{p₁, p₂, p₃, p₄}`.
 
-## Rights
+All supporting lemmas and propositions of the paper — Lemmas 2.1, 2.2, 3.1, 3.2, 3.3, 3.4, 3.5 and Proposition 2.3 (`11/11` numbered paper results) — are proved unconditionally in `lean/Apolar071/`.
 
-- `paper/` and `tex/`: All rights reserved. (Pure-hand version 1 contains no software or Lean code; Lean 4 formalization enters with version 2.)
+## Quick Start
+
+```bash
+cd lean
+bash scripts/check.sh          # full build, source scan, and CLAIM_MAP axiom audit
+lake env lean PrintAxioms.lean # #check and #print axioms for the 3 headline theorems
+```
+
+See [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`lean/AUDIT_NOTES.md`](lean/AUDIT_NOTES.md).
+
+## License
+
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).

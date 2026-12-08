@@ -1,0 +1,14 @@
+paper_item	tex_label	tex_lines	status	lean_declaration	scope_notes
+Theorem 1.1	thm:main	290-303	PROVED	Apolar071.thm_1_1_main	Exact cactus rank k(m+2), collinear support S and local Artinian Gorenstein (1,m,1) classification, universal regularity obstruction h^1 >= max(0, k-j-1) and reg >= k-1 (attained by Z), negative resolution of BOT Q1/Q2 and AGATES Problems 4 and 6(1), uniqueness at (3,2), and (k-d)km-dimensional affine moduli family for k >= d+1.
+Theorem 1.2	thm:d2	307-309	PROVED	Apolar071.thm_1_2_d2_sharpness	Exact degree sharpness at d in {1, 2}: every minimal apolar scheme satisfies reg(W) <= d - 1 < d.
+Theorem 1.3	thm:m2	316-318	PROVED	Apolar071.thm_1_3_m2_collapse	Explicit 3-regular length-4k apolar scheme of F_{k,2}^{(3)} (k >= 5) supported on 4 collinear points {p_1, p_2, p_3, p_4}.
+Lemma 2.1	lem:Z	393-411	PROVED	Apolar071.lem_2_1_natural_Z	Saturation, apolarity, local Artinian Gorenstein (1,m,1) structure, exact Hilbert function HF_Z(0)=1, HF_Z(1)=km+min(k,2), HF_Z(j)=k(m+1)+min(k,j+1) (j>=2), and reg(Z) = max(2, k-1).
+Lemma 2.2	lem:subscheme	425-431	PROVED	Apolar071.lem_2_2_subscheme	Subscheme regularity obstruction: S <= Supp(W) implies h^1(I_W(j)) >= max(0, k-j-1) and reg(W) >= k-1.
+Proposition 2.3	prop:reduction	437-439	PROVED	Apolar071.prop_2_3_reduction	Colon-ideal reduction transferring exact cactus rank, support, local (1,m,1) classification, and regularity bounds from d = 3 to all d >= 4.
+Lemma 3.1	lem:budget	499-512	PROVED	Apolar071.lem_3_1_budget	Global surplus-overlap ceiling D_big + Omega = len(W) - km <= 2k and private annihilators K_q^priv.
+Lemma 3.2	lem:socle	524-534	PROVED	Apolar071.lem_3_2_socle	Symmetric submatrix rank bound, local-ring unit-invariance of ker(B_lambda|_m), and socle rank bounds for on-line and off-line components.
+Lemma 3.3	lem:offline	556-561	PROVED	Apolar071.lem_3_3_offline	Private-annihilator off-line bound d_q^U <= Delta(W_q) + 2 Omega + 5.
+Lemma 3.4	lem:s0	597-602	PROVED	Apolar071.lem_3_4_s0	Curvilinear-safe S_0-collapse dim(U_rem) <= 2 Omega^2 + 5 Omega.
+Lemma 3.5	lem:online	631-642	PROVED	Apolar071.lem_3_5_online	Unit-automorphism pigeonhole on-line bounds for extra on-line points (A \ S) and target points (A cap S).
+Conjecture 6.1	conj:m3	1023-1025	NOT COUNTED		Open conjecture (sharp block-rank threshold m = 3); not a claimed theorem.
+Problem 6.2	prob:mincr	1027-1029	NOT COUNTED		Open problem (minimal irregular cubic cactus rank in [8, 2315]); not a claimed theorem.

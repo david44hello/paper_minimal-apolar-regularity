@@ -1,0 +1,15 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "Apolar071Registry.thm_1_1_main",
+    "Apolar071Registry.thm_1_2_d2_sharpness",
+    "Apolar071Registry.thm_1_3_m2_collapse"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

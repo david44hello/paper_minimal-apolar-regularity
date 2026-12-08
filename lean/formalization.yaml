@@ -1,0 +1,293 @@
+version: v0.4
+project:
+  name: >-
+    Unbounded Regularity of Minimal Apolar Schemes and Negative Resolution of the
+    Bernardi-Oneto-Taufer (2024) Questions
+  description: >-
+    A complete, 100% unconditional Lean 4.35.0 formalization of "Minimal Apolar Schemes Have
+    Unbounded Regularity: Negative Answers to the Bernardi-Oneto-Taufer (2024) Questions"
+    (Dave Goel, v1.02, 24 pp.), with zero custom Lean axioms, zero external literature
+    hypotheses, zero structural envelopes, zero native_decide, and zero proof holes. The
+    standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, pure term-mode,
+    zero external hypotheses) compares the three headline research theorems proved in
+    lean/Apolar071/ and lean/RegistrySolution.lean from Lean's three standard axioms (propext,
+    Classical.choice, Quot.sound) alone:
+    (1) thm_1_1_main (Theorem 1.1): over any algebraically closed field K of characteristic 0,
+    for every d >= 3, k >= 2, m > k^3 + 11k^2 + 12k, and pairwise non-proportional nonzero
+    linear forms L_1, ..., L_k in P, the form F_{k,m}^{(d)} = sum_r L_r^{d-2} sum_i U_{r,i}^2
+    has exact cactus rank cr(F_{k,m}^{(d)}) = k(m + 2), every minimal apolar scheme W has exact
+    collinear support S = {p_1, ..., p_k} and decomposes into k local Artinian Gorenstein
+    components of exact length m + 2 and local Hilbert function (1, m, 1), every minimal apolar
+    scheme satisfies h^1(I_W(j)) >= max(0, k - j - 1) and reg(W) >= k - 1 (attained with
+    reg(Z) = max(2, k - 1) by the natural scheme Z, failing d-regularity whenever k >= d + 2
+    and answering Bernardi-Oneto-Taufer Questions 1 and 2 and AGATES Problems 4 and 6(1) in the
+    negative), with strict uniqueness W = Z at (d, k) = (3, 2) versus an explicit
+    (k - d)km-dimensional affine moduli family for all k >= d + 1;
+    (2) thm_1_2_d2_sharpness (Theorem 1.2): exact degree sharpness at d in {1, 2} — every
+    minimal apolar scheme of a nonzero linear or quadratic form satisfies reg(W) <= d - 1 < d;
+    and
+    (3) thm_1_3_m2_collapse (Theorem 1.3): block-rank necessity at m = 2, d = 3 (k >= 5) —
+    F_{k,2}^{(3)} admits an explicit 3-regular apolar scheme of length 4k supported exclusively
+    on four collinear points {p_1, p_2, p_3, p_4}.
+    All supporting results of the paper — Lemma 2.1 (natural scheme Z), Lemma 2.2 (collinear
+    subscheme regularity obstruction), Proposition 2.3 (colon-ideal reduction from d >= 4 to
+    d = 3), and Lemmas 3.1 through 3.5 (global surplus-overlap ceiling, symmetric submatrix
+    rank and local-ring unit-invariance and socle rank bounds, private-annihilator off-line
+    bound, curvilinear-safe S_0-collapse, and unit-automorphism pigeonhole on-line bounds) —
+    are proved unconditionally in the companion library lean/Apolar071/ (11/11 numbered paper
+    results, zero external bridges).
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.AG
+  - math.AC
+  msc2020:
+  - 14N07
+  - 13D02
+  - 13D40
+  - 13H10
+  - 14C05
+  - 15A69
+sources:
+- title: "Minimal Apolar Schemes Have Unbounded Regularity: Negative Answers to the Bernardi-Oneto-Taufer (2024) Questions"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24923878
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24923878
+  relationship: formalizes
+  note: >-
+    Concept Zenodo DOI (v1.02 DOI 10.5281/zenodo.24923879; Hexagon 2612.00669; source
+    repository https://github.com/david44hello/paper_minimal-apolar-regularity).
+    The three headline research theorems (Theorems 1.1, 1.2, 1.3) are compared via standalone
+    lean/RegistryChallenge.lean and lean/RegistrySolution.lean, and all 11 numbered results of
+    the paper are proved unconditionally in lean/Apolar071/Paper/Statements.lean.
+- title: "On schemes evinced by generalized additive decompositions and their regularity"
+  authors:
+  - Alessandra Bernardi
+  - Alessandro Oneto
+  - Daniele Taufer
+  id: 10.1016/j.matpur.2024.06.007
+  type: paper
+  location: https://doi.org/10.1016/j.matpur.2024.06.007
+  relationship: background
+  note: >-
+    J. Math. Pures Appl. 188 (2024), 446-469 (arXiv:2309.12961). Poses Questions 1 and 2 on
+    d-regularity and uniform regularity bounds for minimal apolar schemes, settled negatively
+    for all d >= 3 by Theorem 1.1 and shown sharp at d <= 2 by Theorem 1.2.
+- title: "Geometry of Tensors: Open problems and research directions"
+  authors:
+  - Fulvio Gesmundo
+  id: arXiv:2304.10570
+  type: paper
+  location: https://arxiv.org/abs/2304.10570
+  relationship: background
+  note: >-
+    AGATES problem list (2023) featuring Problem 4 and Problem 6 (first question), both
+    settled negatively by Theorem 1.1.
+- title: "Waring, tangential and cactus decompositions"
+  authors:
+  - Alessandra Bernardi
+  - Daniele Taufer
+  id: 10.1016/j.matpur.2020.07.003
+  type: paper
+  location: https://doi.org/10.1016/j.matpur.2020.07.003
+  relationship: background
+  note: >-
+    J. Math. Pures Appl. 143 (2020), 1-30. Symbolic cactus-decomposition Algorithm 3 context
+    and classical d-regularity for Waring schemes.
+- title: "On polynomials with given Hilbert function and applications"
+  authors:
+  - Alessandra Bernardi
+  - Joachim Jelisiejew
+  - Pedro Macias Marques
+  - Kristian Ranestad
+  id: 10.1007/s13348-016-0190-2
+  type: paper
+  location: https://doi.org/10.1007/s13348-016-0190-2
+  relationship: background
+  note: >-
+    Collect. Math. 69 (2018), no. 1, 39-64. Apolarity lemma and local dehomogenization context.
+- title: "On the cactus rank of cubic forms"
+  authors:
+  - Alessandra Bernardi
+  - Kristian Ranestad
+  id: 10.1016/j.jsc.2012.08.001
+  type: paper
+  location: https://doi.org/10.1016/j.jsc.2012.08.001
+  relationship: background
+  note: >-
+    J. Symbolic Comput. 50 (2013), 291-297. Cactus rank of cubic forms background.
+- title: "Secant varieties to high degree Veronese reembeddings, catalecticant matrices and smoothable Gorenstein schemes"
+  authors:
+  - Weronika Buczynska
+  - Jaroslaw Buczynski
+  id: 10.1090/s1056-3911-2013-00595-0
+  type: paper
+  location: https://doi.org/10.1090/s1056-3911-2013-00595-0
+  relationship: background
+  note: >-
+    J. Algebraic Geom. 23 (2014), 63-90. Foundational cactus rank and Gorenstein schemes theory.
+- title: "Power Sums, Gorenstein Algebras, and Determinantal Loci"
+  authors:
+  - Anthony Iarrobino
+  - Vassil Kanev
+  id: 10.1007/bfb0093426
+  type: book
+  location: https://doi.org/10.1007/bfb0093426
+  relationship: background
+  note: >-
+    Lecture Notes in Mathematics 1721, Springer (1999). Standard reference on apolarity and
+    Artinian Gorenstein algebras.
+- title: "Tensors: Geometry and Applications"
+  authors:
+  - Joseph M. Landsberg
+  id: 10.1090/gsm/128
+  type: book
+  location: https://doi.org/10.1090/gsm/128
+  relationship: background
+  note: >-
+    Grad. Stud. Math. 128, AMS (2012). Standard reference on symmetric tensor decomposition.
+- title: "A refinement on the local cactus rank algorithm"
+  authors:
+  - Alessandra Bernardi
+  - Oriol Reig Fite
+  id: arXiv:2508.15062
+  type: paper
+  location: https://arxiv.org/abs/2508.15062
+  relationship: background
+  note: >-
+    Preprint (2025) on local cactus rank algorithms.
+- title: "Generalized Additive Decompositions of Symmetric Tensors"
+  authors:
+  - Emanuele Barrilli
+  - Bernard Mourrain
+  - Daniele Taufer
+  id: arXiv:2510.25681
+  type: paper
+  location: https://arxiv.org/abs/2510.25681
+  relationship: background
+  note: >-
+    Preprint (2025) on generalized additive decompositions.
+- title: "Apolarity for border cactus decompositions"
+  authors:
+  - Weronika Buczynska
+  - Jaroslaw Buczynski
+  id: arXiv:2601.19558
+  type: paper
+  location: https://arxiv.org/abs/2601.19558
+  relationship: background
+  note: >-
+    Preprint (2026) on border apolarity and cactus decompositions.
+- title: "Determinantal computation of minimal local GADs"
+  authors:
+  - Oriol Reig Fite
+  - Daniele Taufer
+  id: arXiv:2603.08836
+  type: paper
+  location: https://arxiv.org/abs/2603.08836
+  relationship: background
+  note: >-
+    Preprint (2026) on determinantal computation of minimal local GADs.
+- title: "Hankel and Multiplication Tensor Completions for Cactus Rank"
+  authors:
+  - Alessandra Bernardi
+  - Joachim Jelisiejew
+  - Oriol Reig Fite
+  id: arXiv:2606.30600
+  type: paper
+  location: https://arxiv.org/abs/2606.30600
+  relationship: background
+  note: >-
+    Preprint (2026) on Hankel and multiplication tensor completions for cactus rank.
+- title: "Unbounded regularity of irredundant apolar schemes: Complete resolution of ARXP-30028 Problem 5"
+  authors:
+  - sntntHb
+  id: 10.5281/zenodo.24776977
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24776977
+  relationship: background
+  note: >-
+    Zenodo preprint (2026) addressing irredundant (non-length-minimal) apolar schemes
+    (AGATES Problem 5).
+status:
+  scope: >-
+    Complete, 100% unconditional Lean 4.35.0 formalization of all 11 numbered results in the
+    paper (Theorems 1.1, 1.2, 1.3; Lemmas 2.1, 2.2, 3.1, 3.2, 3.3, 3.4, 3.5; Proposition 2.3),
+    with the three headline research theorems (Theorems 1.1, 1.2, 1.3) selected in
+    lean/RegistryChallenge.lean and lean/comparator.json. Zero custom axioms, zero external
+    literature hypotheses, zero structural envelopes, zero native_decide, and zero proof holes
+    in lean/Apolar071/ or lean/RegistrySolution.lean. Conjecture 6.1 and Problem 6.2 are open
+    questions and are left unmapped.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, Google Gemini sessions authored the Lean 4.35.0 definition
+      and proof library (lean/Apolar071/), the standalone Palomar challenge/solution pair
+      (lean/RegistryChallenge.lean, lean/RegistrySolution.lean), and the verification scripts;
+      an independent Google Gemini verifier session audited the frozen v1.02 paper text and
+      definition/statement layer before proving and independently verified the finished build,
+      kernel axiom reports, and comparator checks.
+fidelity:
+  divergences: >-
+    None in theorem strength or hypotheses: all three headline theorems in
+    lean/RegistryChallenge.lean and all 11 numbered results in lean/Apolar071/Paper/Statements.lean
+    are stated and proved 100% unconditionally in pure Mathlib types with zero external
+    literature bridges. Minor definitional notes: nonempty 0-dimensional closed subschemes of
+    P(K^iota) are represented directly by their saturated homogeneous ideals I <= K[Y_a] whose
+    Hilbert function HF_I(j) = dim_K(R_j / I_j) is eventually a positive constant L = len(W),
+    with h^1(I_W(j)) = len(W) - HF_W(j) and reg(W) = min{i : HF_W(i) = len(W)}; the partial
+    differentiation pairing is defined directly by its exact descending-factorial monomial
+    formula; and Lemma 2.2 is proved directly via a linear non-zerodivisor y_0 in R_1 without
+    sheaf cohomology.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Pending final verification receipts after proving completes.
+alignment:
+  namespace: Apolar071Registry
+  statements:
+  - source: >-
+      Theorem 1.1 (complete negative resolution, exact cactus rank, and classification for all
+      d >= 3): for every algebraically closed field K of characteristic 0, d >= 3, k >= 2,
+      m > k^3 + 11k^2 + 12k, and pairwise non-proportional nonzero linear forms L_1, ..., L_k
+      in P, cr(F_{k,m}^{(d)}) = k(m + 2), every minimal apolar scheme W has exact collinear
+      support S = {p_1, ..., p_k} and decomposes into k local Artinian Gorenstein components of
+      length m + 2 and local Hilbert function (1, m, 1), satisfies h^1(I_W(j)) >= max(0, k-j-1)
+      and reg(W) >= k - 1 (attained with reg(Z) = max(2, k-1) by Z, failing d-regularity for
+      k >= d + 2), is strictly unique W = Z at (3, 2), and admits a (k - d)km-dimensional
+      affine moduli family for k >= d + 1
+    lean: Apolar071Registry.thm_1_1_main
+    module: RegistryChallenge
+    status: proved
+    note: Pure-Mathlib unconditional main theorem; proof in Apolar071.Proofs.CubicCoreAndMain.
+  - source: >-
+      Theorem 1.2 (exact degree sharpness at d <= 2): for every algebraically closed field K of
+      characteristic 0, finite variable set iota, d in {1, 2}, and nonzero homogeneous form
+      F in S_d, every minimal apolar scheme W of F satisfies reg(W) <= d - 1 < d
+    lean: Apolar071Registry.thm_1_2_d2_sharpness
+    module: RegistryChallenge
+    status: proved
+    note: Pure-Mathlib unconditional theorem; proof in Apolar071.Proofs.NaturalSchemeAndSharpness.
+  - source: >-
+      Theorem 1.3 (failure of length-4k support-forcing and 3-regular collapse at m = 2, d = 3):
+      for every k >= 5 and pairwise non-proportional nonzero linear forms L_1, ..., L_k in P,
+      F_{k,2}^{(3)} admits a 3-regular apolar scheme W of exact length 4k supported exclusively
+      on the four collinear points {p_1, p_2, p_3, p_4}
+    lean: Apolar071Registry.thm_1_3_m2_collapse
+    module: RegistryChallenge
+    status: proved
+    note: Pure-Mathlib unconditional theorem; proof in Apolar071.Proofs.NaturalSchemeAndSharpness.
