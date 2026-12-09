@@ -18,11 +18,13 @@ project:
     has exact cactus rank cr(F_{k,m}^{(d)}) = k(m + 2), every minimal apolar scheme W has exact
     collinear support S = {p_1, ..., p_k} and decomposes into k local Artinian Gorenstein
     components of exact length m + 2 and local Hilbert function (1, m, 1), every minimal apolar
-    scheme satisfies h^1(I_W(j)) >= max(0, k - j - 1) and reg(W) >= k - 1 (attained with
-    reg(Z) = max(2, k - 1) by the natural scheme Z, failing d-regularity whenever k >= d + 2
+    scheme satisfies h^1(I_W(j)) >= max(0, k - j - 1) and reg(W) >= k - 1 (the natural scheme
+    Z has reg(Z) = max(2, k - 1), i.e. regularity 2 at k = 2 where the lower bound k - 1 is 1,
+    and attains the lower bound k - 1 for all k >= 3, failing d-regularity whenever k >= d + 2
     and answering Bernardi-Oneto-Taufer Questions 1 and 2 and AGATES Problems 4 and 6(1) in the
-    negative), with strict uniqueness W = Z at (d, k) = (3, 2) versus an explicit
-    (k - d)km-dimensional affine moduli family for all k >= d + 1;
+    negative), with strict uniqueness W = Z at (d, k) = (3, 2) versus, for all k >= d + 1, an
+    explicit injective parametrization of minimal apolar schemes by the points of the
+    (k - d)km-dimensional syzygy vector space;
     (2) thm_1_2_d2_sharpness (Theorem 1.2): exact degree sharpness at d in {1, 2} — every
     minimal apolar scheme of a nonzero linear or quadratic form satisfies reg(W) <= d - 1 < d;
     and
@@ -279,9 +281,11 @@ alignment:
       in P, cr(F_{k,m}^{(d)}) = k(m + 2), every minimal apolar scheme W has exact collinear
       support S = {p_1, ..., p_k} and decomposes into k local Artinian Gorenstein components of
       length m + 2 and local Hilbert function (1, m, 1), satisfies h^1(I_W(j)) >= max(0, k-j-1)
-      and reg(W) >= k - 1 (attained with reg(Z) = max(2, k-1) by Z, failing d-regularity for
-      k >= d + 2), is strictly unique W = Z at (3, 2), and admits a (k - d)km-dimensional
-      affine moduli family for k >= d + 1
+      and reg(W) >= k - 1 (the natural scheme Z has reg(Z) = max(2, k-1): regularity 2 at
+      k = 2 where the lower bound k - 1 is 1, and attaining the lower bound k - 1 for k >= 3,
+      failing d-regularity for k >= d + 2), is strictly unique W = Z at (3, 2), and admits for
+      k >= d + 1 an injective parametrization by the points of the (k - d)km-dimensional syzygy
+      vector space
     lean: Apolar071Registry.thm_1_1_main
     module: RegistryChallenge
     status: proved
