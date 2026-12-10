@@ -22,15 +22,17 @@ project:
     Z has reg(Z) = max(2, k - 1), i.e. regularity 2 at k = 2 where the lower bound k - 1 is 1,
     and attains the lower bound k - 1 for all k >= 3, failing d-regularity whenever k >= d + 2
     and answering Bernardi-Oneto-Taufer Questions 1 and 2 and AGATES Problems 4 and 6(1) in the
-    negative), with strict uniqueness W = Z at (d, k) = (3, 2) versus, for all k >= d + 1, an
-    explicit injective parametrization of minimal apolar schemes by the points of the
-    (k - d)km-dimensional syzygy vector space;
+    negative), with strict uniqueness W = Z at (d, k) = (3, 2) versus, for all k >= d + 1,
+    dim_K(K_d) = (k - d)km and an injective function from the K-points of the syzygy vector space
+    K_d to ideals of minimal apolar schemes (realized by an explicit construction in
+    Apolar071.Proofs.NaturalSchemeAndSharpness via proof_thm_1_1_moduli_family);
     (2) thm_1_2_d2_sharpness (Theorem 1.2): exact degree sharpness at d in {1, 2} — every
     minimal apolar scheme of a nonzero linear or quadratic form satisfies reg(W) <= d - 1 < d;
     and
     (3) thm_1_3_m2_collapse (Theorem 1.3): block-rank necessity at m = 2, d = 3 (k >= 5) —
-    F_{k,2}^{(3)} admits an explicit 3-regular apolar scheme of length 4k supported exclusively
-    on four collinear points {p_1, p_2, p_3, p_4}.
+    F_{k,2}^{(3)} admits a 3-regular apolar scheme of length 4k supported exclusively on four
+    collinear points {p_1, p_2, p_3, p_4} (constructed explicitly in
+    Apolar071.Proofs.NaturalSchemeAndSharpness).
     All supporting results of the paper — Lemma 2.1 (natural scheme Z), Lemma 2.2 (collinear
     subscheme regularity obstruction), Proposition 2.3 (colon-ideal reduction from d >= 4 to
     d = 3), and Lemmas 3.1 through 3.5 (global surplus-overlap ceiling, symmetric submatrix
@@ -283,9 +285,9 @@ alignment:
       length m + 2 and local Hilbert function (1, m, 1), satisfies h^1(I_W(j)) >= max(0, k-j-1)
       and reg(W) >= k - 1 (the natural scheme Z has reg(Z) = max(2, k-1): regularity 2 at
       k = 2 where the lower bound k - 1 is 1, and attaining the lower bound k - 1 for k >= 3,
-      failing d-regularity for k >= d + 2), is strictly unique W = Z at (3, 2), and admits for
-      k >= d + 1 an injective parametrization by the points of the (k - d)km-dimensional syzygy
-      vector space
+      failing d-regularity for k >= d + 2), is strictly unique W = Z at (3, 2), and for
+      k >= d + 1 gives dim_K(K_d) = (k - d)km together with an injective function from the
+      K-points of the syzygy vector space K_d to ideals of minimal apolar schemes
     lean: Apolar071Registry.thm_1_1_main
     module: RegistryChallenge
     status: proved

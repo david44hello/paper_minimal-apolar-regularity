@@ -27,8 +27,11 @@ Bernardi--Oneto--Taufer (2024) Questions* (Dave Goel):
    question) for every degree `d ≥ 3`, exact cactus rank `cr(F_{k,m}^{(d)}) = k(m+2)` for
    `m > k³ + 11k² + 12k`, exact collinear support `S = {p₁, ..., p_k}` and local Artinian
    Gorenstein `(1, m, 1)` classification, universal regularity obstruction `reg(W) ≥ k - 1`
-   (attained by `Z`), and strict uniqueness at `(3, 2)` versus a `(k-d)km`-dimensional
-   affine moduli family for `k ≥ d + 1`.
+   (with the natural scheme `Z` satisfying `reg(Z) = max(2, k - 1)`, i.e., regularity `2`
+   at `k = 2` where `k - 1 = 1` and attaining the lower bound `k - 1` for all `k ≥ 3`),
+   strict uniqueness at `(3, 2)`, and for `k ≥ d + 1` a `(k-d)km`-dimensional syzygy vector
+   space `K_d` together with an injective function from its `K`-points to ideals of minimal
+   apolar schemes.
 2. `Apolar071Registry.thm_1_2_d2_sharpness` (**Theorem 1.2**): Exact degree sharpness at
    `d ∈ {1, 2}`: every minimal apolar scheme satisfies `reg(W) ≤ d - 1 < d`.
 3. `Apolar071Registry.thm_1_3_m2_collapse` (**Theorem 1.3**): Block-rank necessity at
@@ -190,7 +193,7 @@ noncomputable def syzygyMap {k m : ℕ} (d : ℕ) (L : Fin k → Fin 2 → K) :
         (LinearMap.proj (R := K) (φ := fun _ : Fin k × Fin m => K) p).comp
           (LinearMap.proj (R := K) (φ := fun _ : Fin k => Fin k × Fin m → K) r))
 
-/-- Syzygy moduli space `K_d = {w ∈ U^k : ∑_r L_r^{d-1} w_r = 0}` of dimension `(k-d)km`. -/
+/-- Syzygy vector space `K_d = {w ∈ U^k : ∑_r L_r^{d-1} w_r = 0}` of dimension `(k-d)km`. -/
 noncomputable def syzygySpace {k m : ℕ} (d : ℕ) (L : Fin k → Fin 2 → K) :
     Submodule K (Fin k → Fin k × Fin m → K) :=
   LinearMap.ker (syzygyMap d L)
@@ -204,11 +207,14 @@ noncomputable def syzygySpace {k m : ℕ} (d : ℕ) (L : Fin k → Fin 2 → K) 
     `I(W) = ⋂_r I(W_{p_r})` where each `W_{p_r}` is local Artinian Gorenstein of length `m + 2`
     and local Hilbert function `(1, m, 1)`;
 (3) every minimal apolar scheme `W` satisfies `h¹(I_W(j)) ≥ max(0, k - j - 1)` for all `j ≥ 0`
-    and `reg(W) ≥ k - 1`, attained with `reg(Z) = max(2, k - 1)` by the natural apolar scheme `Z`;
+    and `reg(W) ≥ k - 1` (the natural apolar scheme `Z` has `reg(Z) = max(2, k - 1)`:
+    regularity `2` at `k = 2` where the lower bound `k - 1` is `1`, and attaining the
+    lower bound `k - 1` for all `k ≥ 3`);
 (4) for `k ≥ d + 2`, every minimal apolar scheme fails `d`-regularity (`reg(W) > d`);
 (5) for `(d, k) = (3, 2)`, `Z` is the strictly unique minimal apolar scheme, while for `k ≥ d + 1`,
-    there is an injective family of minimal apolar schemes parameterized by the
-    `(k - d)km`-dimensional syzygy space `K_d`. -/
+    the syzygy vector space `K_d` has dimension `(k - d)km` and there exists an injective function
+    `Φ` from its `K`-points to ideals of minimal apolar schemes (constructed explicitly in
+    `Apolar071.Proofs.NaturalSchemeAndSharpness` via `proof_thm_1_1_moduli_family`). -/
 theorem thm_1_1_main
     {K : Type u} [Field K] [CharZero K] [IsAlgClosed K]
     {d k m : ℕ} (hd : 3 ≤ d) (hk : 2 ≤ k) (hm : k ^ 3 + 11 * k ^ 2 + 12 * k < m)

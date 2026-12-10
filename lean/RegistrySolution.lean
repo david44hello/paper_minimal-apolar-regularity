@@ -177,7 +177,7 @@ noncomputable def syzygyMap {k m : ℕ} (d : ℕ) (L : Fin k → Fin 2 → K) :
         (LinearMap.proj (R := K) (φ := fun _ : Fin k × Fin m => K) p).comp
           (LinearMap.proj (R := K) (φ := fun _ : Fin k => Fin k × Fin m → K) r))
 
-/-- Syzygy moduli space `K_d = {w ∈ U^k : ∑_r L_r^{d-1} w_r = 0}` of dimension `(k-d)km`. -/
+/-- Syzygy vector space `K_d = {w ∈ U^k : ∑_r L_r^{d-1} w_r = 0}` of dimension `(k-d)km`. -/
 noncomputable def syzygySpace {k m : ℕ} (d : ℕ) (L : Fin k → Fin 2 → K) :
     Submodule K (Fin k → Fin k × Fin m → K) :=
   LinearMap.ker (syzygyMap d L)
